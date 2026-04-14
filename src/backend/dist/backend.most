@@ -1,0 +1,28 @@
+// Version: 1.0.0
+type BlockStatus__636534008 = {#Blocked; #NotBlocked; #Unknown};
+type Classification__1043171836 = {#Phishing; #Safe; #Spam; #Suspicious};
+type FlaggedLink__11849071 =
+  {blockStatus : BlockStatus__636534008; isMalicious : Bool; url : Text};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type SenderSignals__595628713 =
+  {dkim : Bool; dmarc : Bool; domainTrust : Nat; spf : Bool};
+type ThreatAnalysisResult__195834070 =
+  {
+    classification : Classification__1043171836;
+    flaggedLinks : [FlaggedLink__11849071];
+    indicators : [Text];
+    senderSignals : SenderSignals__595628713;
+    threatExplanation : Text;
+    threatScore : Nat;
+    timestamp : Int
+  };
+actor {
+  stable history :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ThreatAnalysisResult__195834070]];
+      var elementIndex : Nat__490723111
+    };
+  stable maxHistory : Nat
+};

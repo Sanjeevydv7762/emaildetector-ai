@@ -1,0 +1,19 @@
+{
+  "overview": "ThreatShield AI is a professional AI-powered cyber threat email detector. Paste any email to instantly receive a threat score, classification, and detailed security signals — no technical knowledge needed.",
+  "features": [
+    "Instant threat score (0–100%) and classification: Phishing, Spam, Suspicious, or Safe",
+    "Malicious link detection with block status indicators",
+    "Sender authentication signals: SPF, DKIM, DMARC, domain trust",
+    "Plain-language threat explanations referencing specific indicators",
+    "Session history for the last 20 scans"
+  ],
+  "category": "security",
+  "tags": [
+    "email-security",
+    "phishing-detection",
+    "cyber-threat",
+    "ai-classifier",
+    "spam-filter"
+  ],
+  "last_updated": "2026-04-14T15:30:46.649Z"
+}

@@ -1,0 +1,41 @@
+type ThreatAnalysisResult = 
+ record {
+   classification: Classification;
+   flaggedLinks: vec FlaggedLink;
+   indicators: vec text;
+   senderSignals: SenderSignals;
+   threatExplanation: text;
+   threatScore: nat;
+   timestamp: int;
+ };
+type SenderSignals = 
+ record {
+   dkim: bool;
+   dmarc: bool;
+   domainTrust: nat;
+   spf: bool;
+ };
+type FlaggedLink = 
+ record {
+   blockStatus: BlockStatus;
+   isMalicious: bool;
+   url: text;
+ };
+type Classification = 
+ variant {
+   Phishing;
+   Safe;
+   Spam;
+   Suspicious;
+ };
+type BlockStatus = 
+ variant {
+   Blocked;
+   NotBlocked;
+   Unknown;
+ };
+service : {
+  analyzeEmail: (emailContent: text) -> (ThreatAnalysisResult);
+  clearHistory: () -> (bool);
+  getScanHistory: () -> (vec ThreatAnalysisResult) query;
+}
